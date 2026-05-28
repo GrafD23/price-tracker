@@ -1,0 +1,13 @@
+FROM php:8.3-cli
+RUN docker-php-ext-install mysqli
+RUN apt-get update && apt-get install -y cron
+
+RUN apt-get update && apt-get install -y msmtp
+COPY msmtprc /etc/msmtprc
+RUN echo 'sendmail_path = /usr/bin/msmtp -t' > /usr/local/etc/php/conf.d/mail.ini
+
+COPY crontab /etc/cron.d/my-cron
+RUN chmod 0644 /etc/cron.d/my-cron
+RUN crontab /etc/cron.d/my-cron
+
+CMD ["cron", "-f"]

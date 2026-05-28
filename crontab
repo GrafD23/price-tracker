@@ -1,0 +1,2 @@
+* * * * * /usr/local/bin/php /var/www/html/cron/send_emails.php >> /var/log/cron.log 2>&1
+0 * * * * /usr/local/bin/php /var/www/html/cron/pars_adverts.php >> /var/log/cron.log 2>&1
